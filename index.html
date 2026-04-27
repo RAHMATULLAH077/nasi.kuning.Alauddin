@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Nasi Kuning Alauddin</title>
+    <style>
+        /* ================= VARIABLES ================= */
+        :root {
+            --primary: #FBBF24; /* Kuning */
+            --primary-dark: #F59E0B;
+            --secondary: #EA580C; /* Oranye */
+            --secondary-hover: #C2410C;
+            --bg-light: #F9FAFB; /* Putih/Abu muda */
+            --bg-white: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #4B5563;
+            --border-color: #E5E7EB;
+        }
+
+        /* ================= RESET & GLOBAL ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================= NAVBAR ================= */
+        header {
+            background-color: var(--bg-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--secondary);
+        }
+
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* ================= LAYOUTING ================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-section {
+            display: none; /* Hidden by default, toggled via JS */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ================= BUTTONS ================= */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ================= 1. HOME ================= */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border-radius: 20px;
+            padding: 4rem;
+            margin-top: 1rem;
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.1);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            color: var(--secondary);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 50%;
+            border: 8px solid var(--bg-white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .highlight-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .highlight-card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ================= 2. MENU ================= */
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .menu-table th, .menu-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .menu-table th {
+            background-color: var(--primary);
+            color: var(--text-main);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .menu-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .menu-table tbody tr:hover {
+            background-color: #FEF3C7;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--secondary);
+            white-space: nowrap;
+        }
+
+        /* ================= 3. TENTANG ================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .about-text h3 {
+            color: var(--primary-dark);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-text ul {
+            list-style: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .team-section {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .team-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        .team-info p { margin-bottom: 0.5rem; }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        .team-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .team-card h4 {
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+            font-size: 1.1rem;
+        }
+
+        .team-card p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* ================= 4. KONTAK ================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .info-item h4 {
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-form {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-btn {
+            width: 100%;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .success-message {
+            display: none;
+            background-color: #D1FAE5;
+            color: #065F46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background-color: var(--text-main);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ================= MEDIA QUERIES (RESPONSIVE) ================= */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; padding: 2rem; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 1rem; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .highlights { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            .team-grid { grid-template-columns: 1fr; }
+            .menu-table th, .menu-table td { padding: 0.8rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                🍚 <span>Nasi Kuning</span> Alauddin
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="navigate('home')" class="nav-btn active" id="nav-home">Home</a></li>
+                <li><a onclick="navigate('menu')" class="nav-btn" id="nav-menu">Menu</a></li>
+                <li><a onclick="navigate('tentang')" class="nav-btn" id="nav-tentang">Tentang</a></li>
+                <li><a onclick="navigate('kontak')" class="nav-btn" id="nav-kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- 1. HALAMAN BERANDA -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Selamat Datang di <span>Nasi Kuning Alauddin</span></h1>
+                    <p class="hero-desc">Sajian nasi kuning khas dengan lauk berlimpah, bumbu autentik, dan porsi yang bikin kenyang. Cocok untuk sarapan, makan siang, hingga pengganjal lapar tengah malam!</p>
+                    <div class="hero-buttons">
+                        <button onclick="navigate('menu')" class="btn btn-primary">Lihat Menu</button>
+                        <button onclick="navigate('kontak')" class="btn btn-outline">Pesan Sekarang</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- Placeholder gambar nasi kuning -->
+                    <img src="nasikuning.jpg" alt="Nasi Kuning">
+                </div>
+            </div>
+
+            <div class="highlights">
+                <div class="highlight-card">
+                    <h3>💰 Harga Terjangkau</h3>
+                    <p>Makan enak dan kenyang tanpa perlu menguras kantong. Cocok untuk semua kalangan.</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>😋 Rasa Khas</h3>
+                    <p>Diracik dengan bumbu rempah pilihan warisan keluarga yang menciptakan rasa autentik.</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>🍛 Porsi Mengenyangkan</h3>
+                    <p>Setiap porsi disajikan penuh dengan lauk pauk yang melimpah ruah.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN MENU -->
+        <section id="menu" class="page-section">
+            <h2 class="section-title">Menu Pilihan Kami</h2>
+            
+            <div class="table-responsive">
+                <table class="menu-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">No</th>
+                            <th width="30%">Nama Menu</th>
+                            <th width="45%">Deskripsi</th>
+                            <th width="20%">Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Ayam Geprek</strong></td>
+                            <td>Ayam goreng krispi yang digeprek dengan sambal bawang pedas nampol.</td>
+                            <td class="price">Rp 15.000</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Nasi Kuning Biasa</strong></td>
+                            <td>Nasi kuning pulen dengan telur dadar iris, mie goreng, kering tempe, dan sambal.</td>
+                            <td class="price">Rp 12.000</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Nasi Kuning Ayam</strong></td>
+                            <td>Paket komplit nasi kuning biasa ditambah dengan potongan ayam bumbu rempah.</td>
+                            <td class="price">Rp 18.000</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Nasi Kuning Ayam Geprek</strong></td>
+                            <td>Perpaduan gurihnya nasi kuning dengan pedasnya ayam geprek sambal bawang.</td>
+                            <td class="price">Rp 20.000</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>Nasi Campur Ayam Palekko</strong></td>
+                            <td>Nasi putih dengan lauk ayam masak palekko khas Bugis yang pedas dan gurih.</td>
+                            <td class="price">Rp 22.000</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Nasi Campur Ayam Balado</strong></td>
+                            <td>Nasi hangat disajikan dengan ayam goreng bumbu balado merah merona.</td>
+                            <td class="price">Rp 20.000</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><strong>Nasi Kuning Campur Tahu Tempe</strong></td>
+                            <td>Varian hemat nasi kuning dengan tambahan tahu dan tempe bacem/goreng.</td>
+                            <td class="price">Rp 14.000</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><strong>Ayam Geprek Nasi</strong></td>
+                            <td>Paket kenyang nasi putih pulen lengkap dengan ayam geprek dan lalapan.</td>
+                            <td class="price">Rp 18.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="navigate('kontak')" class="btn btn-primary">Pesan Makanan Sekarang</button>
+            </div>
+        </section>
+
+        <!-- 3. HALAMAN TENTANG -->
+        <section id="tentang" class="page-section">
+            <h2 class="section-title">Tentang Kami</h2>
+            
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="integrasi.jpg" alt="Suasana Restoran">
+                </div>
+                <div class="about-text">
+                    <p><strong>Warung Nasi Kuning Alauddin</strong> menyediakan makanan khas dengan rasa autentik dan harga terjangkau. Berdiri sejak lama, kami berkomitmen untuk selalu menyajikan hidangan yang tidak hanya mengenyangkan, tetapi juga membawa kebahagiaan di setiap suapannya.</p>
+                    
+                    <h3>Visi</h3>
+                    <p>Menjadi warung nasi kuning nomor satu di Makassar yang dikenal karena kualitas rasa, kebersihan, dan pelayanan yang ramah.</p>
+                    
+                    <h3>Misi</h3>
+                    <ul>
+                        <li>Menjaga cita rasa autentik resep turun-temurun.</li>
+                        <li>Memberikan porsi yang memuaskan dengan harga bersahabat.</li>
+                        <li>Memastikan kebersihan bahan baku dan proses memasak.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TIM PENGEMBANG (WAJIB) -->
+            <div class="team-section">
+                <h2 class="section-title" style="font-size: 2rem;">Tim Pengembang</h2>
+                <div class="team-info">
+                    <p><strong>Kelompok 7 – Kelas 2-A</strong></p>
+                    <p>Prodi Informatika, Fakultas Teknik<br>Universitas Muhammadiyah Makassar</p>
+                </div>
+
+                <div class="team-grid">
+                    <!-- Anggota 1 -->
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Ahmad+Albar+Ali&background=FBBF24&color=fff&size=150" alt="Ahmad Albar Ali">
+                        <h4>Ahmad Albar Ali</h4>
+                        <p>Pemilik Warung</p>
+                    </div>
+                    <!-- Anggota 2 -->
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Rahmatullah&background=EA580C&color=fff&size=150" alt="Rahmatullah">
+                        <h4>Rahmatullah</h4>
+                        <p>Penjual dan Pelayan</p>
+                    </div>
+                    <!-- Anggota 3 -->
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Aidil+Asman&background=FBBF24&color=fff&size=150" alt="Aidil Asman">
+                        <h4>Aidil Asman</h4>
+                        <p>Kasir</p>
+                    </div>
+                    <!-- Anggota 4 -->
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Nurul+Izzatul+Jannah&background=EA580C&color=fff&size=150" alt="Nurul Izzatul Jannah">
+                        <h4>Nurul Izzatul Jannah</h4>
+                        <p>Chef Profesional</p>
+                    </div>
+                    <!-- Anggota 5 -->
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Muhaimin+Ramadhan&background=FBBF24&color=fff&size=150" alt="Muhaimin Ramadhan">
+                        <h4>Muhaimin Ramadhan</h4>
+                        <p>Kurir Shopeefood dan Grabfood</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN KONTAK -->
+        <section id="kontak" class="page-section">
+            <h2 class="section-title">Hubungi & Pesan</h2>
+            
+            <div class="contact-grid">
+                <!-- Info Kontak -->
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">Informasi Warung</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">🏪</div>
+                        <div>
+                            <h4>Nama Warung</h4>
+                            <p>Nasi Kuning Alauddin</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Jalan Sultan Alauddin 2 Lorong 7 No.24<br>Makassar, Sulawesi Selatan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">⏰</div>
+                        <div>
+                            <h4>Jam Buka</h4>
+                            <p><strong>24 Jam</strong> (Buka Setiap Hari)</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📱</div>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+62 821-4624-3656</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Pemesanan -->
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">Form Pemesanan</h3>
+                    <form id="orderForm" onsubmit="submitForm(event)">
+                        
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" class="form-control" placeholder="Masukkan nama Anda" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nohp">Nomor HP / WhatsApp *</label>
+                            <!-- Nilai default 085757356514 sesuai permintaan -->
+                            <input type="tel" id="nohp" class="form-control" value="085757356514" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="menuPilihan">Pilih Menu *</label>
+                            <select id="menuPilihan" class="form-control" required>
+                                <option value="" disabled selected>-- Silakan Pilih Menu --</option>
+                                <option value="Ayam Geprek">Ayam Geprek</option>
+                                <option value="Nasi Kuning Biasa">Nasi Kuning Biasa</option>
+                                <option value="Nasi Kuning Ayam">Nasi Kuning Ayam</option>
+                                <option value="Nasi Kuning Ayam Geprek">Nasi Kuning Ayam Geprek</option>
+                                <option value="Nasi Campur Ayam Palekko">Nasi Campur Ayam Palekko</option>
+                                <option value="Nasi Campur Ayam Balado">Nasi Campur Ayam Balado</option>
+                                <option value="Nasi Kuning Campur Tahu Tempe">Nasi Kuning Campur Tahu Tempe</option>
+                                <option value="Ayam Geprek Nasi">Ayam Geprek Nasi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jumlah">Jumlah Pesanan *</label>
+                            <input type="number" id="jumlah" class="form-control" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alamat">Alamat Pengiriman *</label>
+                            <textarea id="alamat" class="form-control" placeholder="Tuliskan alamat lengkap pengiriman" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pesan">Pesan Tambahan (Opsional)</label>
+                            <textarea id="pesan" class="form-control" placeholder="Contoh: Sambal dipisah, tambah kecap, dll"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-btn">Kirim Pesanan</button>
+                        
+                        <div id="successMsg" class="success-message">
+                            ✅ Pesanan Anda berhasil dikirim! Kami akan segera menghubungi Anda.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Nasi Kuning Alauddin. Dikembangkan oleh Kelompok 7 (Kelas 2-A) Universitas Muhammadiyah Makassar.</p>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK NAVIGASI (SIMULASI MULTI-PAGE) -->
+    <script>
+        function navigate(pageId) {
+            // Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Tampilkan halaman yang dipilih
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.add('active');
+
+            // Hapus kelas aktif dari semua link navbar
+            const navLinks = document.querySelectorAll('.nav-btn');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Tambahkan kelas aktif ke link yang diklik
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            // Scroll ke atas halaman
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fungsi Simulasi Submit Form
+        function submitForm(event) {
+            event.preventDefault(); // Mencegah reload halaman
+            
+            // Sembunyikan tombol submit sementara
+            const btn = document.querySelector('.form-btn');
+            btn.style.display = 'none';
+            
+            // Tampilkan pesan sukses
+            const successMsg = document.getElementById('successMsg');
+            successMsg.style.display = 'block';
+
+            // Reset form setelah 3 detik
+            setTimeout(() => {
+                document.getElementById('orderForm').reset();
+                // Kembalikan nomor HP default
+                document.getElementById('nohp').value = "085757356514";
+                successMsg.style.display = 'none';
+                btn.style.display = 'block';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
